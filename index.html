@@ -139,7 +139,7 @@ r1.oninput=()=>{if(+r1.value>+r2.value)r1.value=r2.value;stopPlay();syncYears();
 r2.oninput=()=>{if(+r2.value<+r1.value)r2.value=r1.value;stopPlay();syncYears();build();};
 var timer=null;const playBtn=document.getElementById("play"),lab=document.getElementById("yrlabel");
 function stopPlay(){clearInterval(timer);timer=null;playBtn.innerHTML="&#9654; Play";lab.style.display="none";}
-playBtn.onclick=()=>{if(timer){stopPlay();return;}r1.value=YMIN;let y=2018;playBtn.innerHTML="&#10074;&#10074; Pause";lab.style.display="block";const step=()=>{if(y>YMAX){stopPlay();return;}r2.value=y;syncYears();lab.textContent=y;build();y++;};step();timer=setInterval(step,1200);};
+playBtn.onclick=()=>{if(timer){stopPlay();return;}r1.value=YMIN;let y=2018;playBtn.innerHTML="&#10074;&#10074; Pause";lab.style.display="block";const step=()=>{if(y>YMAX){stopPlay();return;}r2.value=y;syncYears();lab.textContent=y;build();y++;};step();timer=setInterval(step,3000);};
 function det(d){return d.n+" ("+(d.known?"assets about $"+(A[d.n]>=1?A[d.n].toFixed(1)+"B":Math.round(A[d.n]*1000)+"M"):"assets: not found / not an endowed funder")+") shares: "+d.progs.join("; ")+".";}
 var curP=[],view={t:"idle"},pinProg=null;
 const panel=document.getElementById("panel"),bF=document.getElementById("bF"),bP=document.getElementById("bP");
@@ -233,7 +233,7 @@ d.h.style.cursor="pointer";d.h.addEventListener("pointerup",e=>{const was=drag;d
 });
 nodes.slice().sort((a,b)=>b.r-a.r).forEach(d=>svg.appendChild(d.h));
 function summary(){info.textContent=sumTxt=np?"Hover a funder for details. Drag to rearrange. Scroll to zoom.":"No programs match these filters.";}
-summary();pinSync();renderPanel();drawLegend();alpha=1;}
+summary();pinSync();renderPanel();drawLegend();alpha=timer?.45:1;}
 function tick(){
 const RP=4200*Math.max(1,nodes.length/45);
 nodes.forEach(a=>{a.fx=0;a.fy=0;});
