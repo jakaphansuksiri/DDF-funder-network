@@ -57,7 +57,7 @@ details div{margin-top:6px;line-height:1.55;max-width:820px}
 <h1 class="title">DDF Funders Network</h1>
 <div class="bar">
 <div class="r1"><span id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></span><label for="gp">Grant Programs</label><select id="gp"></select></div>
-<div class="r2"><button id="play">&#9654; Play</button><span class="yl" id="ylo">2018</span><div class="range"><input type="range" id="r1" min="2018" max="2026" step="1" value="2018" aria-label="From year"><input type="range" id="r2" min="2018" max="2026" step="1" value="2026" aria-label="To year"></div><span class="yl" id="yhi">2026</span></div>
+<div class="r2"><button id="play">&#9654; Play</button><span class="yl" id="ylo">2008</span><div class="range"><input type="range" id="r1" min="2008" max="2026" step="1" value="2008" aria-label="From year"><input type="range" id="r2" min="2008" max="2026" step="1" value="2026" aria-label="To year"></div><span class="yl" id="yhi">2026</span></div>
 </div>
 <div class="stage">
 <div class="chart">
@@ -79,15 +79,15 @@ const PROGS=["Arts","Child Well-being","Environment","Medical Research"];
 const COL={"Arts":"#EC1A7F","Child Well-being":"#C4A3F0","Environment":"#F4532B","Medical Research":"#D81FF0"};
 const P=[
 ["Humanity AI","Arts",2025,2026,500,["Ford","Lumina","Kapor","MacArthur","Mellon","Mozilla","Omidyar","Packard","Siegel"]],
-["Tribal Nations Conservation Pledge","Environment",2022,2026,102.5,["Alaska Conservation","Christensen","Decolonizing Wealth","Moore","Hewlett","Packard","Walton","Grousemont"]],
+["Tribal Nations Conservation Pledge","Environment",2022,2026,102.5,["Alaska Conservation", "Christensen", "Decolonizing Wealth", "Moore", "Hewlett", "Packard", "Walton", "Grousemont", "JM Kaplan Fund", "Resources Legacy Fund", "Re:wild", "Water Foundation", "Wilburforce", "Wyss"]],
 ["Artists Make Technology","Arts",2026,2026,6.5,["Mozilla","Hewlett","Ford"]],
 ["DDF + Ford tech infrastructure grants","Arts",2026,2026,4,["Ford"]],
-["Mosaic Network and Fund","Arts",2018,2023,4.5,["Ford","Mellon","Bloomberg","Surdna","Tisch Illumination","Altman","Booth Ferris","Howard Gilman","Lambent","Miranda","Niarchos","Rockefeller Bros","NY Community Trust","Nathan Cummings","Deutsche Bank Fdn","Mertz Gilmore","Auchincloss","Matisse"]],
+["Mosaic Network and Fund","Arts",2018,2023,4.5,["Ford", "Mellon", "Bloomberg", "Surdna", "Tisch Illumination", "Altman", "Booth Ferris", "Howard Gilman", "Lambent", "Miranda", "Niarchos", "Rockefeller Bros", "NY Community Trust", "Nathan Cummings", "Deutsche Bank Fdn", "Mertz Gilmore", "Auchincloss", "Matisse", "Cullman Foundation", "David Rockefeller Fund", "Harman Family", "MacKenzie Scott", "Dreyfus Foundation"]],
 ["OPT-In for Families","Child Well-being",2024,2026,33,["Duke Endowment","Aviv"]],
 ["COVID-19 Fund to Retain Clinical Scientists","Medical Research",2021,2023,12.1,["American Heart Association","Burroughs Wellcome Fund","Templeton","Rita Allen","Walder"]],
 ["Pathways for Health Research Collective","Medical Research",2024,2026,0,["American Cancer Society","American Heart Association","Burroughs Wellcome Fund","Dana Foundation","Donaghue Foundation","Robertson Foundation","Susan G. Komen"]],
-["Artist Relief","Arts",2020,2021,25,["Mellon", "7G", "Acton Family Giving", "Gottlieb Foundation", "Al Held Foundation", "Amazon Literary", "Warhol Foundation", "Arison Arts", "Goss-Michael Foundation", "Newman Foundation", "Bay and Paul Foundations", "Berkowitz Contemporary", "Bloomberg", "Bonnie Cashin", "Cy Twombly", "Pels Charitable Trust", "Emily Hall Tremaine", "Ford", "Glenstone", "Frankenthaler", "Hearthland", "Herb Alpert", "Imperfect Family", "Jerome", "Joan Mitchell", "Knight", "Kraus Family", "Kresge", "Lenore Tawney", "Neiman Foundation", "Auchincloss", "Low Road", "Metabolic Studio", "Michael Asher", "Mike Kelley", "Nancy Graves", "Manitou Fund", "NY Community Trust", "Open Society", "Poetry Foundation", "Pritzker Pucker", "Prop Foundation", "Salomon Family", "Rauschenberg Foundation", "Niarchos", "Silicon Valley CF", "Hostetler Wrigley", "Teiger Foundation", "Wallace Foundation", "Haas Fund", "Weissman Family", "Wilhelm Family", "de Kooning Foundation", "Kinkade Family", "Carolee Schneemann"]],
-["Think of Us Audacious Project award","Child Well-being",2023,2026,47.5,["Casey","Hilton","Aviv"]],
+["Artist Relief","Arts",2020,2021,25,["Mellon", "7G", "Gottlieb Foundation", "Amazon Literary", "Warhol Foundation", "Arison Arts", "Emily Hall Tremaine", "Ford", "Frankenthaler", "Jerome", "Joan Mitchell", "Knight", "Kraus Family", "Neiman Foundation", "Metabolic Studio", "Mike Kelley", "Open Society", "Pritzker Pucker", "Salomon Family", "Rauschenberg Foundation", "Hostetler Wrigley", "Teiger Foundation", "Wallace Foundation", "de Kooning Foundation"]],
+["Think of Us Audacious Project award","Child Well-being",2023,2026,47.5,["Casey","Hilton","Aviv","Audacious Project"]],
 ["Catalyst Fund (landscape conservation)","Environment",2021,2025,2,["Hewlett"]],
 ["NYC COVID-19 Response & Impact Fund","Arts",2020,2020,75,[]],
 ["New U.S. biodiversity loss collaborative","Environment",2024,2026,0,[]]
@@ -95,7 +95,7 @@ const P=[
 const A={"Ford":17.5,"Hewlett":14.2,"Bloomberg":12.1,"Moore":11.5,"MacArthur":9.3,"Walton":8.6,"Packard":8.5,"Mellon":7.9,"Casey":3.78,"Templeton":3.6,"William Penn":3.44,"Lumina":1.54,"Rockefeller Bros":1.42,"Surdna":1.23,"Burroughs Wellcome Fund":0.886,"Spencer":0.665,"Siegel":0.568,"Robertson Foundation":0.528,"Nathan Cummings":0.483,"WT Grant":0.42,"Omidyar":0.3825,"Christensen":0.327,"Mozilla":0.123,"Kapor":0.1155};
 const DDFA=2.2;
 const SITE={"Ford": "https://www.fordfoundation.org/", "Lumina": "https://www.luminafoundation.org/", "Kapor": "https://www.kaporcenter.org/kapor-foundation/", "MacArthur": "https://www.macfound.org/", "Mellon": "https://www.mellon.org/", "Mozilla": "https://foundation.mozilla.org/", "Omidyar": "https://omidyar.com/", "Packard": "https://www.packard.org/", "Siegel": "https://www.siegelendowment.org/", "Alaska Conservation": "https://alaskaconservation.org/", "Christensen": "https://www.christensenfund.org/", "Decolonizing Wealth": "https://decolonizingwealth.com/", "Moore": "https://www.moore.org/", "Hewlett": "https://hewlett.org/", "Walton": "https://www.waltonfamilyfoundation.org/", "Bloomberg": "https://www.bloomberg.org/", "Surdna": "https://surdna.org/", "Tisch Illumination": "https://thelmtif.org/", "Altman": "https://www.altmanfoundation.org/", "Booth Ferris": "https://www.jpmorgan.com/private-bank/foundations/boothferris", "Howard Gilman": "https://howardgilmanfoundation.org/", "Lambent": "https://lambentfoundation.org/", "Miranda": "https://www.linmanuel.com/miranda-family-fund/", "Niarchos": "https://www.snf.org/", "Rockefeller Bros": "https://www.rbf.org/", "NY Community Trust": "https://thenytrust.org/", "Nathan Cummings": "https://nathancummings.org/", "Deutsche Bank Fdn": "https://country.db.com/usa/responsibility", "Matisse": "https://matissefoundation.org/", "Duke Endowment": "https://www.dukeendowment.org/", "WT Grant": "https://wtgrantfoundation.org/", "Spencer": "https://www.spencer.org/", "Bezos": "https://www.bezosfamilyfoundation.org/", "Casey": "https://www.aecf.org/", "American Heart Association": "https://www.heart.org/", "Burroughs Wellcome Fund": "https://www.bwfund.org/", "Templeton": "https://www.templeton.org/", "Rita Allen": "https://www.ritaallen.org/", "Walder": "https://walderfoundation.squarespace.com/", "American Cancer Society": "https://www.cancer.org/", "Dana Foundation": "https://dana.org/", "Donaghue Foundation": "https://donaghue.org/", "Robertson Foundation": "https://www.robertsonfoundation.org/", "Susan G. Komen": "https://www.komen.org/", "William Penn": "https://williampennfoundation.org/"};
-const YMIN=2018,YMAX=2026;
+const YMIN=2008,YMAX=2026;
 const rad=b=>4+4.2*Math.sqrt(b);
 const sw=t=>0.6+0.5*Math.log(1+t),rest=t=>300-22*Math.log(1+t);
 const W=860,H=620,cx=W/2,cy=H/2,NS="http://www.w3.org/2000/svg";
@@ -139,7 +139,7 @@ r1.oninput=()=>{if(+r1.value>+r2.value)r1.value=r2.value;stopPlay();syncYears();
 r2.oninput=()=>{if(+r2.value<+r1.value)r2.value=r1.value;stopPlay();syncYears();build();};
 var timer=null;const playBtn=document.getElementById("play"),lab=document.getElementById("yrlabel");
 function stopPlay(){clearInterval(timer);timer=null;playBtn.innerHTML="&#9654; Play";lab.style.display="none";}
-playBtn.onclick=()=>{if(timer){stopPlay();return;}r1.value=YMIN;let y=YMIN;playBtn.innerHTML="&#10074;&#10074; Pause";lab.style.display="block";const step=()=>{if(y>YMAX){stopPlay();return;}r2.value=y;syncYears();lab.textContent=y;build();y++;};step();timer=setInterval(step,1200);};
+playBtn.onclick=()=>{if(timer){stopPlay();return;}r1.value=YMIN;let y=2018;playBtn.innerHTML="&#10074;&#10074; Pause";lab.style.display="block";const step=()=>{if(y>YMAX){stopPlay();return;}r2.value=y;syncYears();lab.textContent=y;build();y++;};step();timer=setInterval(step,1200);};
 function det(d){return d.n+" ("+(d.known?"assets about $"+(A[d.n]>=1?A[d.n].toFixed(1)+"B":Math.round(A[d.n]*1000)+"M"):"assets: not found / not an endowed funder")+") shares: "+d.progs.join("; ")+".";}
 var curP=[],view={t:"idle"},pinProg=null;
 const panel=document.getElementById("panel"),bF=document.getElementById("bF"),bP=document.getElementById("bP");
