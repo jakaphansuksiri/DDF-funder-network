@@ -1,0 +1,183 @@
+<title>DDF Funders Network</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--pair:#4a504d;--label:rgba(29,31,30,.9);--label-dim:rgba(29,31,30,.55);--bg:#fbfbfa;--text-primary:#1d1f1e;--text-secondary:#5d6360;--surface-1:#ffffff;--fill-ghost-selected:#e8ebe9;--line:#cfd4d1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pair:#7d8481;--label:#ffffff;--label-dim:rgba(255,255,255,.78);--bg:#171918;--text-primary:#ecefed;--text-secondary:#a3aaa6;--surface-1:#1f2221;--fill-ghost-selected:#2c3130;--line:#3b413f;color-scheme:dark}}
+:root[data-theme="dark"]{--pair:#7d8481;--label:#ffffff;--label-dim:rgba(255,255,255,.78);--bg:#171918;--text-primary:#ecefed;--text-secondary:#a3aaa6;--surface-1:#1f2221;--fill-ghost-selected:#2c3130;--line:#3b413f;color-scheme:dark}
+body{background:var(--bg);color:var(--text-primary);font-family:Inter,system-ui,sans-serif;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:none;margin:0}
+#net{max-width:760px;margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button,select{font:inherit;color:var(--text-primary);background:transparent;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+select{padding:4px 8px;background:var(--surface-1)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.tb{font-size:12px;padding:3px 10px;border-radius:999px;color:var(--text-secondary);background:var(--bg)}
+.tb[aria-pressed="true"]{background:var(--fill-ghost-selected);color:var(--text-primary)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 2px;font-size:13px}
+.row:hover{background:var(--fill-ghost-selected)}
+.nm{color:var(--label);display:flex;gap:8px;align-items:center;min-width:0}
+.sub{color:var(--text-secondary);font-size:12px}
+.ph{font-size:15px;font-weight:500;margin-bottom:4px}
+.sh{font-size:12px;color:var(--text-secondary);margin:14px 0 2px}
+.lnk{border:0;padding:0;background:none;color:var(--text-secondary);text-decoration:underline;text-underline-offset:2px;font-size:12px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+<div class="wrap">
+<h1 class="sr-only">Filterable spring-layout network of funders co-funding programs with the Doris Duke Foundation, nodes colored by DDF program and sized by funder assets.</h1>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px">
+<label for="yr" style="font-size:13px;color:var(--text-secondary)">Active in</label>
+<select id="yr" style="width:120px"></select>
+<button id="play" style="font-size:12px;padding:4px 10px">Play timeline</button>
+<span id="chips" style="display:flex;flex-wrap:wrap;gap:6px;flex:0 0 100%"></span>
+</div>
+<div id="hint" style="font-size:220%;font-weight:500;text-align:center;line-height:1.2;margin:4px 0 14px">DDF Funders Network</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="position:relative;flex:1 1 460px;min-width:0;max-width:760px"><div id="yrlabel" aria-hidden="true" style="display:none;position:absolute;left:0;top:0;z-index:1;pointer-events:none;font:300 50px/1 Helvetica,Arial,sans-serif;color:var(--line)"></div>
+<div style="position:absolute;right:0;top:0;z-index:1;display:flex;gap:6px"><button id="bF" class="tb" aria-pressed="false"></button><button id="bP" class="tb" aria-pressed="false"></button></div>
+<svg id="net" viewBox="0 0 680 600" width="100%" role="img" aria-label="Network of DDF and co-funders clustered by shared program, colored by DDF program, node size by funder assets" style="display:block"></svg></div><div id="panel" style="flex:0 1 300px;min-width:240px;max-height:600px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px"></div></div>
+<div id="tip" style="display:none;position:fixed;z-index:20;pointer-events:none;max-width:260px;font-size:12px;line-height:1.45;padding:6px 9px;border-radius:6px;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--line)"></div>
+<div id="info" style="font-size:13px;color:var(--text-secondary);min-height:40px;margin-top:8px;line-height:1.5"></div>
+<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;line-height:1.5">Fill color is the funder's main program here (most programs, then most dollars). A funder in a second program gets an outline in that program's color. Program names follow the DDF website; Humanity AI is foundation-wide. Each dot's area scales with total assets (latest available, mostly FY2024–25; fair market or book value varies). Dashed small dots: no endowment figure found or not an endowed funder. DDF sized at about $2.2B (secondary source).</div>
+<script>
+const PROGS=["Arts","Child Well-being","Environment","Medical Research","Humanity AI (foundation-wide)"];
+const COL={"Arts":"#D6604D","Child Well-being":"#D9A400","Environment":"#3B9B5C","Medical Research":"#3D7DCA","Humanity AI (foundation-wide)":"#8A63C9"};
+const P=[
+["Humanity AI","Humanity AI (foundation-wide)",2025,2026,500,["Ford","Lumina","Kapor","MacArthur","Mellon","Mozilla","Omidyar","Packard","Siegel"]],
+["Tribal Nations Conservation Pledge","Environment",2022,2026,102.5,["Alaska Conservation","Christensen","Decolonizing Wealth","Moore","Hewlett","Packard","Walton","Grousemont"]],
+["Artists Make Technology","Arts",2026,2026,6.5,["Mozilla","Hewlett","Ford"]],
+["DDF + Ford tech infrastructure grants","Arts",2026,2026,4,["Ford"]],
+["Mosaic Network and Fund","Arts",2018,2023,4.5,["Ford","Mellon","Bloomberg","Surdna","Tisch Illumination","Altman","Booth Ferris","Howard Gilman","Lambent","Miranda","Niarchos","Rockefeller Bros","NY Community Trust","Nathan Cummings","Deutsche Bank Fdn","Mertz Gilmore","Auchincloss","Matisse"]],
+["OPT-In for Families","Child Well-being",2024,2026,33,["Duke Endowment","Aviv"]],
+["Institutional Challenge Grant","Child Well-being",2021,2026,2.6,["WT Grant","Spencer","Bezos","Casey"]],
+["COVID-19 Fund to Retain Clinical Scientists","Medical Research",2021,2023,12.1,["Am. Heart Assoc.","Burroughs Wellcome","Templeton","Rita Allen","Walder"]],
+["Pathways for Health Research Collective","Medical Research",2024,2026,0,["Am. Cancer Society","Am. Heart Assoc.","Burroughs Wellcome","Dana","Donaghue","Robertson","Komen"]],
+["Conservation Loan Collaborative","Environment",2024,2026,0.75,["EJK"]],
+["BIPOC-led conservation partnership","Environment",2021,2022,0,["William Penn"]]
+];
+const A={"Ford":17.5,"Hewlett":14.2,"Bloomberg":12.1,"Moore":11.5,"MacArthur":9.3,"Walton":8.6,"Packard":8.5,"Mellon":7.9,"Casey":3.78,"Templeton":3.6,"William Penn":3.44,"Lumina":1.54,"Rockefeller Bros":1.42,"Surdna":1.23,"Burroughs Wellcome":0.886,"Spencer":0.665,"Siegel":0.568,"Robertson":0.528,"Nathan Cummings":0.483,"WT Grant":0.42,"Omidyar":0.3825,"Christensen":0.327,"Mozilla":0.123,"Kapor":0.1155};
+const DDFA=2.2;
+const rad=b=>2.5+4.2*Math.sqrt(b);
+const W=680,H=600,cx=W/2,cy=H/2,NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("net"),info=document.getElementById("info"),yr=document.getElementById("yr"),chips=document.getElementById("chips");
+const sel=new Set(PROGS),pos={};
+yr.innerHTML='<option value="all">All years</option>'+[2026,2025,2024,2023,2022,2021,2020,2019,2018].map(y=>'<option>'+y+'</option>').join("");
+PROGS.forEach(p=>{const b=document.createElement("button");b.style.cssText="font-size:12px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px";b.setAttribute("aria-pressed","true");
+b.innerHTML='<span style="width:9px;height:9px;border-radius:50%;background:'+COL[p]+';display:inline-block"></span>'+p;
+b.onclick=()=>{sel.has(p)?sel.delete(p):sel.add(p);b.setAttribute("aria-pressed",sel.has(p));b.style.background=sel.has(p)?"var(--fill-ghost-selected)":"transparent";build();};
+b.style.background="var(--fill-ghost-selected)";chips.appendChild(b);});
+yr.onchange=build;
+const sw=t=>0.6+0.5*Math.log(1+t),rest=t=>250-20*Math.log(1+t);
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};
+let nodes=[],list=[],links=[],alpha=1,drag=null,ddf=null,sumTxt="",pinName=null;
+function det(d){return d.n+" ("+(d.known?"assets about $"+(A[d.n]>=1?A[d.n].toFixed(1)+"B":Math.round(A[d.n]*1000)+"M"):"assets: not found / not an endowed funder")+") shares: "+d.progs.join("; ")+".";}
+var timer=null;const playBtn=document.getElementById("play"),lab=document.getElementById("yrlabel");
+function stopPlay(){clearInterval(timer);timer=null;playBtn.textContent="Play timeline";lab.style.display="none";}
+playBtn.onclick=()=>{if(timer){stopPlay();return;}let y=2018;playBtn.textContent="Pause";lab.style.display="block";const step=()=>{if(y>2026){stopPlay();yr.value="all";build();return;}yr.value=String(y);lab.textContent=y;build();y++;};step();timer=setInterval(step,1400);};
+yr.addEventListener("change",stopPlay);
+var curP=[],view={t:"idle"},pinProg=null;
+const panel=document.getElementById("panel"),bF=document.getElementById("bF"),bP=document.getElementById("bP");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const dot=c=>'<span style="width:8px;height:8px;border-radius:50%;background:'+c+';display:inline-block;flex:none"></span>';
+const money=m=>m?"$"+m+"M":"size not published";
+const asset=n=>n in A?"$"+(A[n]>=1?A[n].toFixed(1)+"B":Math.round(A[n]*1000)+"M"):"n/a";
+const yrs=p=>p[2]===p[3]?""+p[2]:p[2]+"–"+p[3];
+const fcol=n=>{const f=list.find(x=>x.n===n);return f?f.main:"#999";};
+const rowF=n=>'<button class="row" data-act="funder" data-n="'+esc(n)+'"><span class="nm" style="'+(((list.find(x=>x.n===n)||{progs:[]}).progs.length>=2)?"font-weight:500":"font-weight:300;color:var(--label-dim)")+'">'+dot(fcol(n))+esc(n)+'</span><span class="sub">'+asset(n)+'</span></button>';
+const rowP=p=>'<button class="row" data-act="program" data-n="'+esc(p[0])+'"><span class="nm">'+dot(COL[p[1]])+esc(p[0])+'</span><span class="sub">'+yrs(p)+'</span></button>';
+const backFor=()=>view.t==="idle"?{t:"funders"}:view;
+function setView(v){view=v;pinName=v.t==="funder"?v.name:null;pinProg=v.t==="program"?v.name:null;pinSync();renderPanel();panel.scrollTop=0;}
+function goBack(){setView(view.back||{t:"idle"});}
+function clearSel(){if(view.t==="funder"||view.t==="program")goBack();else{pinName=null;pinProg=null;pinSync();}}
+function openFunder(n,b){setView({t:"funder",name:n,back:b});}
+function openProgram(n,b){setView({t:"program",name:n,back:b});}
+function backBtn(b){b=b||{t:"funders"};const l=b.t==="funders"?"funders list":b.t==="programs"?"programs list":b.name;return '<button class="lnk" data-act="back">‹ Back to '+esc(l)+'</button>';}
+function renderPanel(){
+let v=view,h="";
+const miss=x=>x.t==="funder"&&!list.some(f=>f.n===x.name)||x.t==="program"&&!curP.some(q=>q[0]===x.name);
+if(miss(v)){while(miss(v))v=v.back||{t:"idle"};view=v;pinName=v.t==="funder"?v.name:null;pinProg=v.t==="program"?v.name:null;pinSync();}
+if(v.t==="funders"){const fs=list.slice().sort((a,b)=>((b.known?A[b.n]:-1)-(a.known?A[a.n]:-1))||a.n.localeCompare(b.n));
+h='<div class="ph">Funders ('+fs.length+')</div>'+(fs.length?fs.map(f=>rowF(f.n)).join(""):'<div class="sub">No funders match these filters.</div>');}
+else if(v.t==="programs"){const ps=curP.slice().sort((a,b)=>PROGS.indexOf(a[1])-PROGS.indexOf(b[1])||a[0].localeCompare(b[0]));
+h='<div class="ph">Programs ('+ps.length+')</div>'+(ps.length?ps.map(rowP).join(""):'<div class="sub">No programs match these filters.</div>');}
+else if(v.t==="funder"){const f=list.find(x=>x.n===v.name),ps=curP.filter(p=>p[5].includes(f.n)),co=[...new Set(ps.flatMap(p=>p[5]))].filter(n=>n!==f.n).sort();
+h=backBtn(v.back)+'<div class="ph" style="margin-top:10px">'+esc(f.n)+'</div><div class="sub">'+(f.known?"Assets about "+asset(f.n):"Assets not found / not an endowed funder")+'</div><div class="sh">Programs ('+ps.length+')</div>'+ps.map(rowP).join("")+'<div class="sh">Co-funds with ('+co.length+')</div>'+(co.length?co.map(rowF).join(""):'<div class="sub">No other funders in this view.</div>');}
+else if(v.t==="program"){const p=curP.find(q=>q[0]===v.name);
+h=backBtn(v.back)+'<div class="ph" style="margin-top:10px">'+esc(p[0])+'</div><div class="sub" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+dot(COL[p[1]])+esc(p[1])+' · '+yrs(p)+' · '+money(p[4])+'</div><div class="sh">Funders ('+p[5].length+')</div>'+p[5].slice().sort((a,b)=>(a in A?-A[a]:1)-(b in A?-A[b]:1)||a.localeCompare(b)).map(rowF).join("");}
+else{h='<div class="sub">Select Funders or Programs at the top right of the chart to browse the full list.</div>';}
+panel.innerHTML=h;
+bF.textContent=list.length+" funders";bP.textContent=curP.length+" programs";
+bF.setAttribute("aria-pressed",v.t==="funders"||v.t==="funder");bP.setAttribute("aria-pressed",v.t==="programs"||v.t==="program");}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,n=b.dataset.n;
+if(a==="funder")openFunder(n,backFor());else if(a==="program")openProgram(n,backFor());else if(a==="back")goBack();});
+bF.onclick=()=>setView(view.t==="funders"?{t:"idle"}:{t:"funders"});
+bP.onclick=()=>setView(view.t==="programs"?{t:"idle"}:{t:"programs"});
+var lastHover=null;
+function hov(d){const a=d.known?"assets about $"+(A[d.n]>=1?A[d.n].toFixed(1)+"B":Math.round(A[d.n]*1000)+"M"):"assets not found / not an endowed funder";return '<span style="font-weight:500;color:var(--text-primary)">'+d.n+'</span> <span data-pin="1" role="button" tabindex="0" style="margin-left:8px;color:var(--text-primary);text-decoration:underline;text-underline-offset:2px;cursor:pointer">Click for more info &rsaquo;</span><br>'+a+'<br>'+(d.progs.length>1?"Programs: ":"Program: ")+d.progs.map(s=>esc(s.slice(0,s.lastIndexOf(" (")))).join("; ");}
+info.addEventListener("click",e=>{if(e.target.closest("[data-pin]")&&lastHover){openFunder(lastHover,backFor());}});
+function infoNow(){const pn=list.find(f=>f.n===pinName);info.textContent=pn?det(pn)+" Tap it again or tap empty space to clear.":sumTxt;}
+function pinSync(){if(pinProg){const p=curP.find(q=>q[0]===pinProg);if(p){const set=new Set(p[5]);nodes.forEach(d=>{const o=d.ddf||set.has(d.n)?1:.15;d.c.setAttribute("opacity",o);d.t.setAttribute("opacity",o);});links.forEach(l=>l.line.setAttribute("opacity",set.has(l.a)&&set.has(l.b)?1:.1));list.forEach(f=>f.line.setAttribute("opacity",set.has(f.n)?1:.1));info.textContent=sumTxt;return;}pinProg=null;}pinSyncOld();}
+function pinSyncOld(){const pn=list.find(f=>f.n===pinName);if(!pn)pinName=null;
+const con=new Set();if(pn){con.add(pn);links.forEach(l=>{if(l.A===pn)con.add(l.B);if(l.B===pn)con.add(l.A);});}
+nodes.forEach(d=>{const o=!pn||d.ddf||con.has(d)?1:.15;d.c.setAttribute("opacity",o);d.t.setAttribute("opacity",o);});
+links.forEach(l=>l.line.setAttribute("opacity",!pn||l.A===pn||l.B===pn?1:.1));
+list.forEach(f=>f.line.setAttribute("opacity",!pn||con.has(f)?1:.1));
+infoNow();}
+svg.addEventListener("click",e=>{if(e.target===svg)clearSel();});
+function build(){
+svg.innerHTML="";curP=[];
+nodes.forEach(n=>{pos[n.n]={x:n.x,y:n.y};});
+const y=yr.value,F={},PL={};let np=0;
+P.filter(p=>sel.has(p[1])&&(y==="all"||(+y>=p[2]&&+y<=p[3]))).forEach(p=>{curP.push(p);np++;
+p[5].forEach(n=>{(F[n]=F[n]||{n:n,tot:0,progs:[],by:{}});F[n].tot+=p[4];F[n].by[p[1]]=F[n].by[p[1]]||{c:0,t:0};F[n].by[p[1]].c++;F[n].by[p[1]].t+=p[4];F[n].progs.push(p[0]+" ("+p[1]+(p[4]?", $"+p[4]+"M":", size not published")+")");});
+for(let i=0;i<p[5].length;i++)for(let j=i+1;j<p[5].length;j++){const k=[p[5][i],p[5][j]].sort().join("|");(PL[k]=PL[k]||{a:p[5][i],b:p[5][j],tot:0,rest:999});PL[k].tot+=p[4];(PL[k].ps=PL[k].ps||[]).push(p[0]+(p[4]?" ($"+p[4]+"M)":""));PL[k].rest=Math.min(PL[k].rest,34+7*Math.sqrt(p[5].length));}});
+ddf={n:"DDF",ddf:true,x:cx,y:cy,vx:0,vy:0,r:rad(DDFA)};
+list=Object.values(F);
+list.forEach((f,i)=>{const q=pos[f.n];const a=i/list.length*6.283;f.x=q?q.x:cx+200*Math.cos(a);f.y=q?q.y:cy+200*Math.sin(a);f.vx=0;f.vy=0;f.known=f.n in A;f.r=f.known?rad(A[f.n]):3.5;
+const ks=Object.keys(f.by).sort((u,v)=>f.by[v].c-f.by[u].c||f.by[v].t-f.by[u].t);f.main=COL[ks[0]];f.alt=ks[1]?COL[ks[1]]:null;});
+nodes=[ddf].concat(list);
+links=Object.values(PL);
+links.forEach(l=>{l.A=F[l.a];l.B=F[l.b];l.line=mk("line",{stroke:"var(--pair)","stroke-opacity":.11,"stroke-width":0.5+0.12*Math.log(1+l.tot),"stroke-linecap":"round"});});
+list.forEach(f=>{f.line=mk("line",{stroke:"var(--text-secondary)","stroke-opacity":.4,"stroke-width":sw(f.tot),"stroke-linecap":"round"});});
+const tip=document.getElementById("tip");
+const hook=(el,html)=>{el.addEventListener("mousemove",e=>{tip.innerHTML=html;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,window.innerWidth-270)+"px";tip.style.top=(e.clientY+14)+"px";});el.addEventListener("mouseleave",()=>{tip.style.display="none";});};
+const hl=()=>mk("line",{stroke:"transparent","stroke-width":10,"pointer-events":"stroke","stroke-linecap":"round",style:"cursor:default"});
+links.forEach(l=>{l.hit=hl();hook(l.hit,"<b>"+l.a+" and "+l.b+"</b><br>Co-fund together:<br>"+l.ps.join("<br>"));});
+list.forEach(f=>{f.hit=hl();hook(f.hit,"<b>DDF and "+f.n+"</b><br>"+f.progs.join("<br>"));});
+nodes.forEach(d=>{
+d.c=d.ddf?mk("circle",{r:d.r,fill:"var(--text-primary)",stroke:"var(--text-primary)","stroke-width":1.2,style:"cursor:grab"}):
+mk("circle",{r:d.r,fill:d.known?d.main:"none","fill-opacity":.85,stroke:d.alt||d.main,"stroke-width":d.alt?2.2:1.4,"stroke-dasharray":d.known?"none":"2 2",style:"cursor:grab"});
+d.t=mk("text",{"font-size":11,"text-anchor":"middle",fill:d.ddf?"var(--text-primary)":(d.progs.length>=2?"var(--label)":"var(--label-dim)"),"font-weight":(d.ddf||d.progs.length>=2)?500:300,"pointer-events":"none"});
+d.t.textContent=d.n;
+d.c.addEventListener("mouseenter",()=>{if(d.ddf){summary();return;}d.t.setAttribute("font-weight",500);lastHover=d.n;info.innerHTML=hov(d);d.line.setAttribute("stroke-opacity",.28);});
+d.c.addEventListener("mouseleave",()=>{if(pinName)infoNow();if(!d.ddf)d.t.setAttribute("font-weight",d.progs.length>=2?500:300);if(d.line)d.line.setAttribute("stroke-opacity",.4);});
+d.c.addEventListener("pointerdown",e=>{d.sx=e.clientX;d.sy=e.clientY;drag=d;d.c.setPointerCapture(e.pointerId);alpha=.5;});
+d.c.addEventListener("pointermove",e=>{if(drag===d){const r=svg.getBoundingClientRect();d.x=(e.clientX-r.left)*W/r.width;d.y=(e.clientY-r.top)*H/r.height;}});
+d.c.style.cursor="pointer";d.c.addEventListener("pointerup",e=>{const was=drag;drag=null;alpha=.5;if(was===d&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<5){if(d.ddf||pinName===d.n)clearSel();else openFunder(d.n,backFor());}});
+});
+function summary(){info.textContent=sumTxt=np?"Hover a funder for details. Drag to rearrange.":"No programs match these filters.";}
+summary();pinSync();renderPanel();alpha=1;}
+function tick(){
+nodes.forEach(a=>{a.fx=0;a.fy=0;});
+for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+const a=nodes[i],b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2);
+let f=2200/d2;const m=a.r+b.r+10;if(d<m)f+=(m-d)*.5;
+a.fx+=dx/d*f;a.fy+=dy/d*f;b.fx-=dx/d*f;b.fy-=dy/d*f;}
+links.forEach(l=>{const a=l.A,b=l.B,dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,k=.05*(d-l.rest);
+a.fx+=dx/d*k;a.fy+=dy/d*k;b.fx-=dx/d*k;b.fy-=dy/d*k;});
+list.forEach(f=>{const a=ddf,dx=f.x-a.x,dy=f.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,k=.025*(d-rest(f.tot));
+f.fx-=dx/d*k;f.fy-=dy/d*k;a.fx+=dx/d*k;a.fy+=dy/d*k;});
+nodes.forEach(a=>{a.fx+=(cx-a.x)*.003;a.fy+=(cy-a.y)*.003;
+if(a===drag)return;
+a.vx=(a.vx+a.fx*alpha)*.78;a.vy=(a.vy+a.fy*alpha)*.78;
+a.x=Math.max(40,Math.min(W-40,a.x+a.vx));a.y=Math.max(30,Math.min(H-24,a.y+a.vy));});
+if(drag!==ddf){ddf.x=cx;ddf.y=cy;}
+nodes.forEach(d=>{d.c.setAttribute("cx",d.x);d.c.setAttribute("cy",d.y);d.t.setAttribute("x",d.x);d.t.setAttribute("y",d.y-d.r-5);});
+links.forEach(l=>{l.line.setAttribute("x1",l.A.x);l.line.setAttribute("y1",l.A.y);l.line.setAttribute("x2",l.B.x);l.line.setAttribute("y2",l.B.y);});
+list.forEach(f=>{f.line.setAttribute("x1",ddf.x);f.line.setAttribute("y1",ddf.y);f.line.setAttribute("x2",f.x);f.line.setAttribute("y2",f.y);});
+links.forEach(l=>{l.hit.setAttribute("x1",l.A.x);l.hit.setAttribute("y1",l.A.y);l.hit.setAttribute("x2",l.B.x);l.hit.setAttribute("y2",l.B.y);});
+list.forEach(f=>{f.hit.setAttribute("x1",ddf.x);f.hit.setAttribute("y1",ddf.y);f.hit.setAttribute("x2",f.x);f.hit.setAttribute("y2",f.y);});
+alpha=Math.max(drag?.3:.015,alpha*.992);
+requestAnimationFrame(tick);}
+build();tick();
+</script>
+
+</div>
