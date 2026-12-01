@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DDF Funders Network</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -69,7 +71,7 @@ details div{margin-top:6px;line-height:1.55;max-width:820px}
 <div id="info" style="font-size:13px;color:var(--text-secondary);min-height:58px;margin-top:6px;line-height:1.5"></div>
 <div class="legend" id="lg1"></div>
 <div class="legend" id="lg2" style="border-top:0;margin-top:2px;padding-top:0"></div>
-<details id="about"><summary>About this data</summary><div>Each dot represents a funder, and its area scales with total assets (latest available, mostly FY2024&ndash;25; fair market or book value varies). Color shows the DDF program; a funder in two programs is split in two colors. Faint rings: no endowment figure found, or not an endowed funder. Edge width shows the combined size of the programs a funder shares with DDF, and dotted edges mean the amount is not published. Light lines link funders that co-fund the same program. Program years are estimates, and Humanity AI is shown under Arts. DDF is sized at about $2.2B (secondary source).</div></details>
+<details id="about"><summary>About this data</summary><div>Each dot represents a funder, and its area scales with total assets (latest available, mostly FY2024&ndash;25; fair market or book value varies). Color shows the DDF program; a funder in two programs is split in two colors. Faint rings: no endowment figure found, or not an endowed funder. Edge width shows the combined size of the programs a funder shares with DDF, and dotted edges mean the amount is not published. Light lines link funders that co-fund the same program. Program years are estimates. Humanity AI is shown under Arts, but DDF's sources do not state its program home. The NYC COVID-19 fund and the new biodiversity collaborative are counted as programs, but no co-funders were identified, so they add no dots. DDF is sized at about $2.2B (secondary source).</div></details>
 <details id="how"><summary>How Claude built this network visualization?</summary><div>Programs and funders come from the Doris Duke Foundation website, press releases, and the funders' own announcements. Asset figures come from funder filings and public profiles. The layout is a force-directed (spring) simulation: lines pull connected dots together and dots repel each other, so funders that share a program cluster together. Claude wrote the page as a single HTML file with no external chart library.</div></details>
 </div>
 <script>
@@ -86,7 +88,9 @@ const P=[
 ["COVID-19 Fund to Retain Clinical Scientists","Medical Research",2021,2023,12.1,["American Heart Association","Burroughs Wellcome Fund","Templeton","Rita Allen","Walder"]],
 ["Pathways for Health Research Collective","Medical Research",2024,2026,0,["American Cancer Society","American Heart Association","Burroughs Wellcome Fund","Dana Foundation","Donaghue Foundation","Robertson Foundation","Susan G. Komen"]],
 ["Conservation Loan Collaborative","Environment",2024,2026,0.75,["EJK"]],
-["BIPOC-led conservation partnership","Environment",2021,2022,0,["William Penn"]]
+["BIPOC-led conservation partnership","Environment",2021,2022,0,["William Penn"]],
+["NYC COVID-19 Response & Impact Fund","Arts",2020,2020,75,[]],
+["New U.S. biodiversity loss collaborative","Environment",2024,2026,0,[]]
 ];
 const A={"Ford":17.5,"Hewlett":14.2,"Bloomberg":12.1,"Moore":11.5,"MacArthur":9.3,"Walton":8.6,"Packard":8.5,"Mellon":7.9,"Casey":3.78,"Templeton":3.6,"William Penn":3.44,"Lumina":1.54,"Rockefeller Bros":1.42,"Surdna":1.23,"Burroughs Wellcome Fund":0.886,"Spencer":0.665,"Siegel":0.568,"Robertson Foundation":0.528,"Nathan Cummings":0.483,"WT Grant":0.42,"Omidyar":0.3825,"Christensen":0.327,"Mozilla":0.123,"Kapor":0.1155};
 const DDFA=2.2;
@@ -165,7 +169,7 @@ h='<div class="ph">Grant programs ('+ps.length+')</div>'+(ps.length?ps.map(rowP)
 else if(v.t==="funder"){const f=list.find(x=>x.n===v.name),ps=curP.filter(p=>p[5].includes(f.n)),co=[...new Set(ps.flatMap(p=>p[5]))].filter(n=>n!==f.n).sort();
 h=backBtn(v.back)+'<div class="ph" style="margin-top:10px">'+esc(f.n)+'</div><div class="sub" style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span>'+(f.known?"Assets about "+asset(f.n):"Assets not found / not an endowed funder")+'</span>'+(SITE[f.n]?'<a href="'+esc(SITE[f.n])+'" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary);text-decoration:underline;text-underline-offset:2px">Website ↗</a>':"")+'</div><div class="sub" style="margin:12px 0 2px"><b style="color:var(--text-primary);font-weight:600">'+ps.length+'</b> program'+(ps.length===1?"":"s")+' with DDF</div>'+ps.map(rowP).join("")+'<div class="sh">Co-funds with ('+co.length+')</div>'+(co.length?co.map(rowF).join(""):'<div class="sub">No other funders in this view.</div>');}
 else if(v.t==="program"){const p=curP.find(q=>q[0]===v.name);
-h=backBtn(v.back)+'<div class="ph" style="margin-top:10px">'+esc(p[0])+'</div><div class="sub" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+dot(COL[p[1]])+esc(p[1])+' · '+yrs(p)+' · '+money(p[4])+'</div><div class="sh">Funders ('+p[5].length+')</div>'+p[5].slice().sort((a,b)=>(a in A?-A[a]:1)-(b in A?-A[b]:1)||a.localeCompare(b)).map(rowF).join("");}
+h=backBtn(v.back)+'<div class="ph" style="margin-top:10px">'+esc(p[0])+'</div><div class="sub" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+dot(COL[p[1]])+esc(p[1])+' · '+yrs(p)+' · '+money(p[4])+'</div><div class="sh">Funders ('+p[5].length+')</div>'+(p[5].length?"":'<div class="sub">Co-funders not identified in public sources, so no dots are shown for this program.</div>')+p[5].slice().sort((a,b)=>(a in A?-A[a]:1)-(b in A?-A[b]:1)||a.localeCompare(b)).map(rowF).join("");}
 panel.style.display=v.t==="idle"?"none":"block";
 panel.innerHTML=h;
 gp.value=v.t==="program"?v.name:"All";
