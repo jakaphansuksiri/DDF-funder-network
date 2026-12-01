@@ -51,7 +51,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 details{font-size:13px;color:var(--text-secondary);margin-top:10px}
 summary{cursor:pointer;font-weight:500;color:var(--text-primary)}
 details div{margin-top:6px;line-height:1.55;max-width:820px}
-</style>
+.howlink{display:block;margin:10px 0 0;font-size:13px;color:var(--link,#0f766e);text-decoration:none}.howlink:hover{text-decoration:underline}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
 <div class="wrap">
 <h1 class="title">DDF Funders Network</h1>
@@ -72,7 +72,7 @@ details div{margin-top:6px;line-height:1.55;max-width:820px}
 <div class="legend" id="lg1"></div>
 <div class="legend" id="lg2" style="border-top:0;margin-top:2px;padding-top:0"></div>
 <details id="about"><summary>About this data</summary><div>Each dot represents a funder, and its area scales with total assets (latest available, mostly FY2024&ndash;25; fair market or book value varies). Color shows the DDF program; a funder in two programs is split in two colors. Faint rings: no endowment figure found, or not an endowed funder. Edge width shows the combined size of the programs a funder shares with DDF, and dotted edges mean the amount is not published. Light lines link funders that co-fund the same program. Program years are estimates. Humanity AI is shown under Arts, but DDF's sources do not state its program home. MAP Fund regranting (DDF + Mellon, since 2008) and the National Dance Project are included because DDF and Mellon fund them together; Aliad Fund (special initiatives only) is not shown. DDF is sized at about $2.2B (secondary source).</div></details>
-<details id="how"><summary>How Claude built this network visualization?</summary><div>Programs and funders come from the Doris Duke Foundation website, press releases, and the funders' own announcements. Asset figures come from funder filings and public profiles. The layout is a force-directed (spring) simulation: lines pull connected dots together and dots repel each other, so funders that share a program cluster together. Claude wrote the page as a single HTML file with no external chart library.</div></details>
+<a id="how" class="howlink" href="how-built.html">How Claude built this network visualization?</a>
 </div>
 <script>
 const PROGS=["Arts","Child Well-being","Environment","Medical Research"];
