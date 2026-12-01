@@ -64,7 +64,7 @@ const sel=new Set(PROGS),pos={};
 yr.innerHTML='<option value="all">All years</option>'+[2026,2025,2024,2023,2022,2021,2020,2019,2018].map(y=>'<option>'+y+'</option>').join("");
 PROGS.forEach(p=>{const b=document.createElement("button");b.style.cssText="font-size:12px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px";b.setAttribute("aria-pressed","true");
 b.innerHTML='<span style="width:9px;height:9px;border-radius:50%;background:'+COL[p]+';display:inline-block"></span>'+p;
-b.onclick=()=>{sel.has(p)?sel.delete(p):sel.add(p);b.setAttribute("aria-pressed",sel.has(p));b.style.background=sel.has(p)?"var(--fill-ghost-selected)":"transparent";build();};
+b.onclick=()=>{sel.has(p)?sel.delete(p):sel.add(p);b.setAttribute("aria-pressed",sel.has(p));b.style.background=sel.has(p)?"var(--fill-ghost-selected)":"transparent";build();if(view.t==="idle")setView({t:"programs"});};
 b.style.background="var(--fill-ghost-selected)";chips.appendChild(b);});
 yr.onchange=build;
 const sw=t=>0.6+0.5*Math.log(1+t),rest=t=>250-20*Math.log(1+t);
