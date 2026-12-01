@@ -9,5 +9,9 @@ co-fund the same program. Filter by year and program, or play the timeline.
   <img alt="DDF Funders Network: funders clustered around DDF, colored by program" src="docs/preview-dark.png">
 </picture>
 
-The static image above is a screenshot. The interactive version is `index.html`: download it and open
+Timeline playing (2018 to 2026):
+
+![Timeline animation](docs/timeline.gif)
+
+The images above are screenshots. The interactive version is `index.html`: download it and open
 it in a browser, or deploy the repo as a static site (for example on Vercel).
