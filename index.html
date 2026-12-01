@@ -29,6 +29,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--text-primary);
 <label for="yr" style="font-size:13px;color:var(--text-secondary)">Active in</label>
 <select id="yr" style="width:120px"></select>
 <button id="play" style="font-size:12px;padding:4px 10px">Play timeline</button>
+<button id="reset" style="font-size:12px;padding:4px 10px">Reset</button>
 <span id="chips" style="display:flex;flex-wrap:wrap;gap:6px;flex:0 0 100%"></span>
 </div>
 <div id="hint" style="font-size:220%;font-weight:500;text-align:center;line-height:1.2;margin:4px 0 14px">DDF Funders Network</div>
@@ -111,6 +112,7 @@ panel.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)
 if(a==="funder")openFunder(n,backFor());else if(a==="program")openProgram(n,backFor());else if(a==="back")goBack();});
 bF.onclick=()=>setView(view.t==="funders"?{t:"idle"}:{t:"funders"});
 bP.onclick=()=>setView(view.t==="programs"?{t:"idle"}:{t:"programs"});
+document.getElementById("reset").onclick=()=>setView({t:"idle"});
 var lastHover=null;
 function hov(d){const a=d.known?"assets about $"+(A[d.n]>=1?A[d.n].toFixed(1)+"B":Math.round(A[d.n]*1000)+"M"):"assets not found / not an endowed funder";return '<span style="font-weight:500;color:var(--text-primary)">'+d.n+'</span> <span data-pin="1" role="button" tabindex="0" style="margin-left:8px;color:var(--text-primary);text-decoration:underline;text-underline-offset:2px;cursor:pointer">Click for more info &rsaquo;</span><br>'+a+'<br>'+(d.progs.length>1?"Programs: ":"Program: ")+d.progs.map(s=>esc(s.slice(0,s.lastIndexOf(" (")))).join("; ");}
 info.addEventListener("click",e=>{if(e.target.closest("[data-pin]")&&lastHover){openFunder(lastHover,backFor());}});
