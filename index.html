@@ -15,6 +15,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--text-primary);
 .tb[aria-pressed="true"]{background:var(--fill-ghost-selected);color:var(--text-primary)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 2px;font-size:13px}
 .row:hover{background:var(--fill-ghost-selected)}
+.row:hover .nm{text-decoration:underline;text-underline-offset:2px}
 .nm{color:var(--label);display:flex;gap:8px;align-items:center;min-width:0}
 .sub{color:var(--text-secondary);font-size:12px}
 .ph{font-size:15px;font-weight:500;margin-bottom:4px}
@@ -82,7 +83,7 @@ const asset=n=>n in A?"$"+(A[n]>=1?A[n].toFixed(1)+"B":Math.round(A[n]*1000)+"M"
 const yrs=p=>p[2]===p[3]?""+p[2]:p[2]+"–"+p[3];
 const fcol=n=>{const f=list.find(x=>x.n===n);return f?f.main:"#999";};
 const rowF=n=>'<button class="row" data-act="funder" data-n="'+esc(n)+'"><span class="nm" style="'+(((list.find(x=>x.n===n)||{progs:[]}).progs.length>=2)?"font-weight:500":"font-weight:300;color:var(--label-dim)")+'">'+dot(fcol(n))+esc(n)+'</span><span class="sub">'+asset(n)+'</span></button>';
-const rowP=p=>'<button class="row" data-act="program" data-n="'+esc(p[0])+'"><span class="nm">'+dot(COL[p[1]])+esc(p[0])+'</span><span class="sub">'+yrs(p)+'</span></button>';
+const rowP=p=>'<button class="row" data-act="program" data-n="'+esc(p[0])+'"><span class="nm">'+dot(COL[p[1]])+esc(p[0])+'</span><span class="sub">'+yrs(p)+' &rsaquo;</span></button>';
 const backFor=()=>view.t==="idle"?{t:"funders"}:view;
 function setView(v){view=v;pinName=v.t==="funder"?v.name:null;pinProg=v.t==="program"?v.name:null;pinSync();renderPanel();panel.scrollTop=0;}
 function goBack(){setView(view.back||{t:"idle"});}
