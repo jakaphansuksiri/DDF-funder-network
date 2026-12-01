@@ -1,9 +1,9 @@
 <title>DDF Funders Network</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--pair:#4a504d;--label:rgba(29,31,30,.9);--label-dim:rgba(29,31,30,.55);--bg:#fbfbfa;--text-primary:#1d1f1e;--text-secondary:#5d6360;--surface-1:#ffffff;--fill-ghost-selected:#e8ebe9;--line:#cfd4d1}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pair:#7d8481;--label:#ffffff;--label-dim:rgba(255,255,255,.78);--bg:#171918;--text-primary:#ecefed;--text-secondary:#a3aaa6;--surface-1:#1f2221;--fill-ghost-selected:#2c3130;--line:#3b413f;color-scheme:dark}}
-:root[data-theme="dark"]{--pair:#7d8481;--label:#ffffff;--label-dim:rgba(255,255,255,.78);--bg:#171918;--text-primary:#ecefed;--text-secondary:#a3aaa6;--surface-1:#1f2221;--fill-ghost-selected:#2c3130;--line:#3b413f;color-scheme:dark}
+:root{--pair:#4a504d;--pair-hi:#9aa09d;--label:rgba(29,31,30,.9);--label-dim:rgba(29,31,30,.55);--bg:#fbfbfa;--text-primary:#1d1f1e;--text-secondary:#5d6360;--surface-1:#ffffff;--fill-ghost-selected:#e8ebe9;--line:#cfd4d1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pair:#7d8481;--pair-hi:#5b625f;--label:#ffffff;--label-dim:rgba(255,255,255,.78);--bg:#171918;--text-primary:#ecefed;--text-secondary:#a3aaa6;--surface-1:#1f2221;--fill-ghost-selected:#2c3130;--line:#3b413f;color-scheme:dark}}
+:root[data-theme="dark"]{--pair:#7d8481;--pair-hi:#5b625f;--label:#ffffff;--label-dim:rgba(255,255,255,.78);--bg:#171918;--text-primary:#ecefed;--text-secondary:#a3aaa6;--surface-1:#1f2221;--fill-ghost-selected:#2c3130;--line:#3b413f;color-scheme:dark}
 body{background:var(--bg);color:var(--text-primary);font-family:Inter,system-ui,sans-serif;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:none;margin:0}
 #net{max-width:760px;margin:0 auto}
@@ -117,7 +117,7 @@ var lastHover=null;
 function hov(d){const a=d.known?"assets about $"+(A[d.n]>=1?A[d.n].toFixed(1)+"B":Math.round(A[d.n]*1000)+"M"):"assets not found / not an endowed funder";return '<span style="font-weight:500;color:var(--text-primary)">'+d.n+'</span> <span data-pin="1" role="button" tabindex="0" style="margin-left:8px;color:var(--text-primary);text-decoration:underline;text-underline-offset:2px;cursor:pointer">Click for more info &rsaquo;</span><br>'+a+'<br>'+(d.progs.length>1?"Programs: ":"Program: ")+d.progs.map(s=>esc(s.slice(0,s.lastIndexOf(" (")))).join("; ");}
 info.addEventListener("click",e=>{if(e.target.closest("[data-pin]")&&lastHover){openFunder(lastHover,backFor());}});
 function infoNow(){const pn=list.find(f=>f.n===pinName);info.textContent=pn?det(pn)+" Tap it again or tap empty space to clear.":sumTxt;}
-function pinSync(){if(pinProg){const p=curP.find(q=>q[0]===pinProg);if(p){const set=new Set(p[5]);nodes.forEach(d=>{const o=d.ddf||set.has(d.n)?1:.15;d.c.setAttribute("opacity",o);d.t.setAttribute("opacity",o);});links.forEach(l=>l.line.setAttribute("opacity",set.has(l.a)&&set.has(l.b)?1:.1));list.forEach(f=>f.line.setAttribute("opacity",set.has(f.n)?1:.1));info.textContent=sumTxt;return;}pinProg=null;}pinSyncOld();}
+function pinSync(){links.forEach(l=>{l.line.setAttribute("stroke","var(--pair)");l.line.setAttribute("stroke-opacity",.11);});if(pinProg){const p=curP.find(q=>q[0]===pinProg);if(p){const set=new Set(p[5]);nodes.forEach(d=>{const o=d.ddf||set.has(d.n)?1:.15;d.c.setAttribute("opacity",o);d.t.setAttribute("opacity",o);});links.forEach(l=>{const on=set.has(l.a)&&set.has(l.b);l.line.setAttribute("opacity",on?1:.1);if(on){l.line.setAttribute("stroke","var(--pair-hi)");l.line.setAttribute("stroke-opacity",.4);}});list.forEach(f=>f.line.setAttribute("opacity",set.has(f.n)?1:.1));info.textContent=sumTxt;return;}pinProg=null;}pinSyncOld();}
 function pinSyncOld(){const pn=list.find(f=>f.n===pinName);if(!pn)pinName=null;
 const con=new Set();if(pn){con.add(pn);links.forEach(l=>{if(l.A===pn)con.add(l.B);if(l.B===pn)con.add(l.A);});}
 nodes.forEach(d=>{const o=!pn||d.ddf||con.has(d)?1:.15;d.c.setAttribute("opacity",o);d.t.setAttribute("opacity",o);});
